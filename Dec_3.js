@@ -62,3 +62,4 @@ function countRotatedSquares(str) {
 }
 
 console.log(countSquares(input));
+console.log(countRotatedSquares(input));
