@@ -44,7 +44,15 @@ function countRotatedSquares(str) {
               j - k >= 0 &&
               j + l - k >= 0 &&
               j + l - k < grid[i].length
-            ) {}
+            ) {
+              if (
+                grid[i + k][j + l] == "#" &&
+                grid[i + l][j - k] == "#" &&
+                grid[i + k + l][j + l - k] == "#"
+              ) {
+                rotatedSquareCount++;
+              }
+            }
           }
         }
       }
