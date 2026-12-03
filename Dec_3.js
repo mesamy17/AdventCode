@@ -58,6 +58,7 @@ function countRotatedSquares(str) {
       }
     }
   }
+  return rotatedSquareCount;
 }
 
 console.log(countSquares(input));
