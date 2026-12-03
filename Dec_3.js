@@ -26,6 +26,10 @@ function countSquares(str) {
   return squareCount;
 }
 
-function countRotatedSquares(str) {}
+function countRotatedSquares(str) {
+  const grid = str.split("\n");
+
+  let rotatedSquareCount = 0;
+}
 
 console.log(countSquares(input));
