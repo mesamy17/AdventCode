@@ -34,6 +34,9 @@ function countRotatedSquares(str) {
   for (let i = 0; i < grid.length; i++) {
     for (let j = 0; j < grid[i].length; j++) {
       if (grid[i][j] == "#") {
+        for (let k = 1; k < grid.length; k++) {
+          for (let l = 1; l < grid[i].length; l++) {}
+        }
       }
     }
   }
