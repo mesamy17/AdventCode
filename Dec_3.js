@@ -19,4 +19,5 @@ function countSquares(str) {
       }
     }
   }
+  return squareCount;
 }
