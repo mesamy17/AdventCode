@@ -1,13 +1,14 @@
 let input = "#...#\n.....\n.....\n.....\n#...#";
-const grid = input.split("\n");
 
 function countSquares(str) {
+  const grid = str.split("\n");
+
   let squareCount = 0;
-  let distance = 0;
-  for (let i = 0; i < grid[0].length; i++) {
-    for (let j = 0; j < grid.length; j++) {
-      if (grid[i][j] == "#") {
-        for (let k = 1; j < grid.length; k++) {
+
+  for (let i = 0; i < grid.length; i++) {
+    for (let j = 0; j < grid[i].length; j++) {
+      if (grid[i][j] === "#") {
+        for (let k = 1; k < grid.length; k++) {
           if (i + k < grid.length && j + k < grid[i].length) {
             if (
               grid[i][j + k] === "#" &&
