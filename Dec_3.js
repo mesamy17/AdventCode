@@ -30,6 +30,10 @@ function countRotatedSquares(str) {
   const grid = str.split("\n");
 
   let rotatedSquareCount = 0;
+
+  for (let i = 0; i < grid.length; i++) {
+    for (let j = 0; j < grid[i].length; j++) {}
+  }
 }
 
 console.log(countSquares(input));
