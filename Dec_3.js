@@ -8,13 +8,13 @@ function countSquares(str) {
 
   for (let i = 0; i < grid.length; i++) {
     for (let j = 0; j < grid[i].length; j++) {
-      if (grid[i][j] === "#") {
+      if (grid[i][j] == "#") {
         for (let k = 1; k < grid.length; k++) {
           if (i + k < grid.length && j + k < grid[i].length) {
             if (
-              grid[i][j + k] === "#" &&
-              grid[i + k][j] === "#" &&
-              grid[i + k][j + k] === "#"
+              grid[i][j + k] == "#" &&
+              grid[i + k][j] == "#" &&
+              grid[i + k][j + k] == "#"
             ) {
               squareCount++;
             }
@@ -25,5 +25,7 @@ function countSquares(str) {
   }
   return squareCount;
 }
+
+function countRotatedSquares(str) {}
 
 console.log(countSquares(input));
