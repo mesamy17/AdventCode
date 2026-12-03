@@ -21,3 +21,5 @@ function countSquares(str) {
   }
   return squareCount;
 }
+
+console.log(countSquares(input));
