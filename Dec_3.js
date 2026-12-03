@@ -4,4 +4,5 @@ const grid = input.split("\n");
 function countSquares(str) {
   let squareCount = 0;
   let distance = 0;
+  for (let i = 0; i < grid[0].length; i++) {}
 }
