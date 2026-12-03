@@ -6,7 +6,8 @@ function countSquares(str) {
   let distance = 0;
   for (let i = 0; i < grid[0].length; i++) {
     for (let j = 0; j < grid.length; j++) {
-        if (grid[i][j] == "#") {
+      if (grid[i][j] == "#") {
+        for (let k = 1; j < grid.length; k++) {}
       }
     }
   }
