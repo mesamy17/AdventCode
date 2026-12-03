@@ -8,12 +8,14 @@ function countSquares(str) {
     for (let j = 0; j < grid.length; j++) {
       if (grid[i][j] == "#") {
         for (let k = 1; j < grid.length; k++) {
-          if (
-            grid[i][j + k] === "#" &&
-            grid[i + k][j] === "#" &&
-            grid[i + k][j + k] === "#"
-          ) {
-            squareCount++;
+          if (i + k < grid.length && j + k < grid[i].length) {
+            if (
+              grid[i][j + k] === "#" &&
+              grid[i + k][j] === "#" &&
+              grid[i + k][j + k] === "#"
+            ) {
+              squareCount++;
+            }
           }
         }
       }
