@@ -1,5 +1,5 @@
 let input = "rgbrgbrgbr\n?rv\no??v???y\n??bg?v??\n??b?????\n???";
-const grid = input.split("\n");
+const grids = input.split("\n");
 
 function getMinimum(barcode) {
   for (let len = 1; len <= barcode.length; len++) {
@@ -21,11 +21,9 @@ function getMinimum(barcode) {
         valid = false;
         break;
       }
-      if (valid) {
-        return len;
-      }
+    }
+    if (valid) {
+      return len;
     }
   }
 }
-
-console.log(getMinimum(grid));
