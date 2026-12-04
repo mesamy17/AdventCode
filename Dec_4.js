@@ -1,7 +1,8 @@
 const fs = require("fs");
 
-let input = "";
-const grids = input.split("\n");
+let input = fs.readFileSync("Dec_4_Input.txt", "utf8");
+
+let lines = input.trim().split(/\r?\n/);
 
 function getMinimum(barcode) {
   for (let len = 1; len <= barcode.length; len++) {
@@ -32,8 +33,8 @@ function getMinimum(barcode) {
 
 let total = 0;
 
-for (let grid of grids) {
-  total += getMinimum(grid);
+for (let i = 0; i < lines.length; i++) {
+  total = total + getMinimum(lines[i]);
 }
 
-console.log(total);
+console.log("Answer:", total);
