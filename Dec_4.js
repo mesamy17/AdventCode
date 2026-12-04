@@ -12,7 +12,7 @@ function getMinimum(barcode) {
     let valid = true;
 
     for (let i = 0; i < barcode.length; i++) {
-      if (i % len == "?") {
+      if (barcode[i] == "?") {
         continue;
       }
       if (pattern[i % len] == "?") {
@@ -27,3 +27,5 @@ function getMinimum(barcode) {
     }
   }
 }
+
+console.log(getMinimum(grid));
