@@ -33,4 +33,4 @@ function getMinimum(barcode) {
 
 let barcode = lines.join("");
 
-console.log("Answer:", total);
+console.log(getMinimum(barcode));
