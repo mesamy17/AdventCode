@@ -31,10 +31,6 @@ function getMinimum(barcode) {
   }
 }
 
-let total = 0;
-
-for (let i = 0; i < lines.length; i++) {
-  total = total + getMinimum(lines[i]);
-}
+let barcode = lines.join("");
 
 console.log("Answer:", total);
