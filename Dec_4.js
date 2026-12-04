@@ -8,5 +8,7 @@ function getMinimum(barcode) {
     for (let j = 0; j < len; j++) {
       pattern[j] = "?";
     }
+
+    for (let i = 0; i < barcode.length; i++) {}
   }
 }
