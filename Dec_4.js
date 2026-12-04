@@ -21,6 +21,9 @@ function getMinimum(barcode) {
         valid = false;
         break;
       }
+      if (valid) {
+        return len;
+      }
     }
   }
 }
