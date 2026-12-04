@@ -9,12 +9,17 @@ function getMinimum(barcode) {
       pattern[j] = "?";
     }
 
+    let valid = true;
+
     for (let i = 0; i < barcode.length; i++) {
       if (i % len == "?") {
         continue;
       }
-      if (pattern[i % len] === "?") {
+      if (pattern[i % len] == "?") {
         pattern[i % len] = barcode[i];
+      } else if (pattern[i % len] != barcode[i]) {
+        valid = false;
+        break;
       }
     }
   }
