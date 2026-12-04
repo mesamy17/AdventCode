@@ -27,3 +27,5 @@ function getMinimum(barcode) {
     }
   }
 }
+
+let total = 0;
