@@ -13,6 +13,9 @@ function getMinimum(barcode) {
       if (i % len == "?") {
         continue;
       }
+      if (pattern[i % len] === "?") {
+        pattern[i % len] = barcode[i];
+      }
     }
   }
 }
