@@ -29,3 +29,9 @@ function getMinimum(barcode) {
 }
 
 let total = 0;
+
+for (let grid of grids) {
+  total += getMinimum(grid);
+}
+
+console.log(total);
