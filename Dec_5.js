@@ -28,6 +28,9 @@ function implementButton(num, button) {
     }
     returnValue = Number(num.toString() + returnValue);
   }
+  if (returnValue > 9999) {
+    return num;
+  }
   return returnValue;
 }
 
