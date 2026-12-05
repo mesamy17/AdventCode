@@ -46,5 +46,14 @@ function compiler() {
       }
     }
   }
+
   current = next;
+
+  let sum = 0;
+
+  for (let num of seen) {
+    sum += num;
+  }
+
+  return sum;
 }
