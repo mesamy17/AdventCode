@@ -40,6 +40,10 @@ function compiler() {
   for (let num of current) {
     for (let button of buttons) {
       let result = implementButton(num, button);
+      if (!seen.has(result)) {
+        seen.add(result);
+        next.push(result);
+      }
     }
   }
 }
