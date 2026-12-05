@@ -28,4 +28,5 @@ function implementButton(num, button) {
     }
     returnValue = Number(num.toString() + returnValue);
   }
+  return returnValue;
 }
