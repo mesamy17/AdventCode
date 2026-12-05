@@ -21,5 +21,11 @@ function implementButton(num, button) {
     returnValue = button.slice(1, -1).split("->");
     returnValue = num.toString().split(returnValue[0]).join(returnValue[1]);
     returnValue = Number(returnValue);
+  } else {
+    returnValue = Number(button.slice(1, -1));
+    if (num == 0) {
+      return returnValue;
+    }
+    returnValue = Number(num.toString() + returnValue);
   }
 }
