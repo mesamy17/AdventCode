@@ -16,7 +16,7 @@ function implementButton(num, button) {
     returnValue = num * returnValue;
   } else if (button.includes("/")) {
     returnValue = Number(button.slice(2, -1));
-    returnValue = Math.floor(num / value);
+    returnValue = Math.floor(num / returnValue);
   } else if (button.includes("->")) {
     returnValue = button.slice(1, -1).split("->");
     returnValue = num.toString().split(returnValue[0]).join(returnValue[1]);
@@ -57,3 +57,5 @@ function compiler() {
 
   return sum;
 }
+
+console.log(compiler());
