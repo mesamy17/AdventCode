@@ -14,5 +14,8 @@ function implementButton(num, button) {
   } else if (button.includes("*")) {
     returnValue = Number(button.slice(2, -1));
     returnValue = num * returnValue;
+  } else if (button.includes("/")) {
+    returnValue = Number(button.slice(2, -1));
+    returnValue = Math.floor(num / value);
   }
 }
