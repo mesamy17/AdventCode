@@ -30,3 +30,5 @@ function implementButton(num, button) {
   }
   return returnValue;
 }
+
+function compiler() {}
