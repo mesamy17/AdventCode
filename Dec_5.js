@@ -31,4 +31,6 @@ function implementButton(num, button) {
   return returnValue;
 }
 
-function compiler() {}
+function compiler() {
+  let seen = new Set();
+}
