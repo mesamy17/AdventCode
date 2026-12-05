@@ -9,5 +9,7 @@ function implementButton(num, button) {
 
   if (button == "[oct]") {
     returnValue = Number(num.toString(8));
+  } else if (button == "[bksp]") {
+    returnValue = Math.floor(num / 10);
   }
 }
