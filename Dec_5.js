@@ -4,4 +4,10 @@ const input = fs.readFileSync("Dec_5_Input.txt", "utf8").trim();
 
 let buttons = input.split(/\s+/);
 
-function implementButton(num, button) {}
+function implementButton(num, button) {
+  let returnValue;
+
+  if (button == "[oct]") {
+    returnValue = Number(num.toString(8));
+  }
+}
