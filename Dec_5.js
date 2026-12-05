@@ -39,6 +39,7 @@ function compiler() {
   let next = [];
   for (let num of current) {
     for (let button of buttons) {
+      let result = applyButton(num, button);
     }
   }
 }
