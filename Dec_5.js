@@ -35,20 +35,20 @@ function compiler() {
   let seen = new Set();
   let current = [0];
   seen.add(0);
-
-  let next = [];
-  for (let num of current) {
-    for (let button of buttons) {
-      let result = implementButton(num, button);
-      if (!seen.has(result)) {
-        seen.add(result);
-        next.push(result);
+  for (let i = 0; i < 3; i++) {
+    let next = [];
+    for (let num of current) {
+      for (let button of buttons) {
+        let result = implementButton(num, button);
+        if (!seen.has(result)) {
+          seen.add(result);
+          next.push(result);
+        }
       }
     }
+
+    current = next;
   }
-
-  current = next;
-
   let sum = 0;
 
   for (let num of seen) {
