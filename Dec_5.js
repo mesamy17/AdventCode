@@ -33,4 +33,6 @@ function implementButton(num, button) {
 
 function compiler() {
   let seen = new Set();
+  let current = [0];
+  seen.add(0);
 }
