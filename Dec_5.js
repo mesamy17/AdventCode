@@ -37,4 +37,8 @@ function compiler() {
   seen.add(0);
 
   let next = [];
+  for (let num of current) {
+    for (let button of buttons) {
+    }
+  }
 }
