@@ -11,5 +11,8 @@ function implementButton(num, button) {
     returnValue = Number(num.toString(8));
   } else if (button == "[bksp]") {
     returnValue = Math.floor(num / 10);
+  } else if (button.includes("*")) {
+    returnValue = Number(button.slice(2, -1));
+    returnValue = num * returnValue;
   }
 }
