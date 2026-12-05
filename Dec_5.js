@@ -46,4 +46,5 @@ function compiler() {
       }
     }
   }
+  current = next;
 }
