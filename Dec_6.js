@@ -98,6 +98,10 @@ function findLightCoordinates(connections, findLightId) {
       }
     }
   }
+
+  let light = String(findLightId);
+  let distance1 = distances1.get(light);
+  let distance2 = distances2.get(light);
 }
 
 console.log(findMiddleLight(input));
