@@ -140,11 +140,12 @@ function findLightCoordinates(input, findLightId) {
     y = 30 + (target.row - light1.row) * (29 / (light2.row - light1.row));
   } else {
     x = 47 + (target.row - light1.row) * (-18 / (light2.row - light1.row));
-
     y =
       30 +
       (target.column - light1.column) * (29 / (light2.column - light1.column));
   }
+  
+  return { x, y };
 }
 
 console.log(findMiddleLight(input));
