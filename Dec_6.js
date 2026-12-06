@@ -55,4 +55,5 @@ function findMiddleLight(input) {
       middleLight = light;
     }
   }
+  return middleLight;
 }
