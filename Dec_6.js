@@ -57,3 +57,5 @@ function findMiddleLight(input) {
   }
   return middleLight;
 }
+
+console.log(findMiddleLight(input));
