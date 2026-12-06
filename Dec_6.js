@@ -105,6 +105,8 @@ function findLightCoordinates(connections, findLightId) {
 
   let column = (distance1 - distance2 + size + 1) / 2;
   let row = distance1 - column + 2;
+
+  return { row, column };
 }
 
 console.log(findMiddleLight(input));
