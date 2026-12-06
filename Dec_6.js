@@ -19,6 +19,8 @@ function findMiddleLight(input) {
       if (!connections.has(neighbor)) {
         connections.set(neighbor, new Set());
       }
+      connections.get(lightValues).add(neighbor);
+      connections.get(neighbor).add(lightValues);
     }
   }
 }
