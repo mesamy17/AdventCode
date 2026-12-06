@@ -23,4 +23,24 @@ function findMiddleLight(input) {
       connections.get(neighbor).add(lightValues);
     }
   }
+  let middleLight = "";
+  let minimumDistance = Infinity;
+
+  for (let light of connections.keys()) {
+    let distances = new Map();
+    let queue = [light];
+
+    distances.set(light, 0);
+
+    for (let i = 0; i < queue.length; i++) {
+      let current = queue[i];
+
+      for (let neighbor of connections.get(current)) {
+        if (!distances.has(neighbor)) {
+          distances.set(neighbor, distances.get(current) + 1);
+          queue.push(neighbor);
+        }
+      }
+    }
+  }
 }
