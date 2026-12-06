@@ -134,6 +134,10 @@ function findLightCoordinates(input, findLightId) {
   let x, y;
 
   if (Math.abs(light3.row - light1.row) == 5) {
+    x =
+      47 +
+      (target.column - light1.column) * (-18 / (light2.column - light1.column));
+    y = 30 + (target.row - light1.row) * (29 / (light2.row - light1.row));
   }
 }
 
