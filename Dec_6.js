@@ -10,19 +10,18 @@ function getShape(provision) {
   for (let i = 0; i < provision.length; i++) {
     let push = false;
 
-    let temp = instructions[i].split("-");
+    let temp = provisions[i].split("-");
 
-    for (let j = 0; j, numbers.length; j++) {
-      if (temp[0] == numbers[j]) {
-        push = true;
-      }
-    }
-    
-    if (push == true) {
+    if (!numbers.includes(temp[0])) {
       numbers.push(temp[0]);
     }
-
     temp = temp[1].split(",");
+
+    for (let j = 0; j < numbers.length; j++) {
+      if (!numbers.includes(temp[j])) {
+        numbers.push(temp[j]);
+      }
+    }
   }
 }
 
