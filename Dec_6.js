@@ -7,3 +7,5 @@ let instructions = input.split(/\s+/);
 function getShape(provision) {
   for (let i = 0; i < provision.length; i++) {}
 }
+
+getShape(instructions);
