@@ -132,6 +132,9 @@ function findLightCoordinates(input, findLightId) {
   let target = getPosition(String(findLightId));
 
   let x, y;
+
+  if (Math.abs(light3.row - light1.row) == 5) {
+  }
 }
 
 console.log(findMiddleLight(input));
