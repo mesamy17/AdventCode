@@ -58,4 +58,6 @@ function findMiddleLight(input) {
   return middleLight;
 }
 
+function findLightCoordinates(connections, findLightId) {}
+
 console.log(findMiddleLight(input));
