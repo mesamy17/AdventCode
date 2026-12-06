@@ -42,5 +42,17 @@ function findMiddleLight(input) {
         }
       }
     }
+    let maximumDistance = 0;
+
+    for (let distance of distances.values()) {
+      if (distance > maximumDistance) {
+        maximumDistance = distance;
+      }
+    }
+
+    if (maximumDistance < minimumDistance) {
+      minimumDistance = maximumDistance;
+      middleLight = light;
+    }
   }
 }
