@@ -80,6 +80,24 @@ function findLightCoordinates(connections, findLightId) {
       }
     }
   }
+
+  let secondCorner = corners.find(
+    (light) => light !== firstCorner && distances1.get(light) === size - 1,
+  );
+
+  let distances2 = new Map([[secondCorner, 0]]);
+  queue = [secondCorner];
+
+  for (let i = 0; i < queue.length; i++) {
+    let current = queue[i];
+
+    for (let neighbor of connections.get(current)) {
+      if (!distances2.has(neighbor)) {
+        distances2.set(neighbor, distances2.get(current) + 1);
+        queue.push(neighbor);
+      }
+    }
+  }
 }
 
 console.log(findMiddleLight(input));
