@@ -79,6 +79,14 @@ function findLightCoordinates(input, findLightId) {
       connections.get(neighbor).add(lightValues);
     }
   }
+
+  let corners = [];
+
+  for (let [light, neighbors] of connections) {
+    if (neighbors.size == 2) {
+      corners.push(light);
+    }
+  }
 }
 
 console.log(findMiddleLight(input));
