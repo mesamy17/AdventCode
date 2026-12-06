@@ -66,6 +66,20 @@ function findLightCoordinates(connections, findLightId) {
       corners.push(light);
     }
   }
+
+  let size = Math.sqrt(connections.size);
+  let firstCorner = corners[0];
+  let distances1 = new Map([[firstCorner, 0]]);
+  let queue = [firstCorner];
+  for (let i = 0; i < queue.length; i++) {
+    let current = queue[i];
+    for (let neighbor of connections.get(current)) {
+      if (!distances1.has(neighbor)) {
+        distances1.set(neighbor, distances1.get(current) + 1);
+        queue.push(neighbor);
+      }
+    }
+  }
 }
 
 console.log(findMiddleLight(input));
