@@ -125,6 +125,11 @@ function findLightCoordinates(input, findLightId) {
 
     return { row, column };
   }
+
+  let light1 = getPosition("1");
+  let light2 = getPosition("2");
+  let light3 = getPosition("3");
+  let target = getPosition(String(findLightId));
 }
 
 console.log(findMiddleLight(input));
