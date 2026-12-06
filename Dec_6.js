@@ -119,6 +119,12 @@ function findLightCoordinates(input, findLightId) {
       }
     }
   }
+  function getPosition(id) {
+    let column = (distances1.get(id) - distances2.get(id) + size + 1) / 2;
+    let row = distances1.get(id) - column + 2;
+
+    return { row, column };
+  }
 }
 
 console.log(findMiddleLight(input));
