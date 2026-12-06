@@ -58,7 +58,28 @@ function findMiddleLight(input) {
   return middleLight;
 }
 
-function findLightCoordinates(connections, findLightId) {
+function findLightCoordinates(input, findLightId) {
+  const lines = input.trim().split(/\r?\n/);
+  const connections = new Map();
+
+  for (let line of lines) {
+    let [light, neighbors] = line.split("-");
+    neighbors = neighbors.split(",");
+
+    if (!connections.has(light)) {
+      connections.set(light, new Set());
+    }
+
+    for (let neighbor of neighbors) {
+      if (!connections.has(neighbor)) {
+        connections.set(neighbor, new Set());
+      }
+
+      connections.get(light).add(neighbor);
+      connections.get(neighbor).add(light);
+    }
+  }
+
   let corners = [];
 
   for (let [light, neighbors] of connections) {
