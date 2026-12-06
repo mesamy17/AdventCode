@@ -10,7 +10,7 @@ function getShape(provision) {
   for (let i = 0; i < provision.length; i++) {
     let push = false;
 
-    let temp = provisions[i].split("-");
+    let temp = provision[i].split("-");
 
     if (!numbers.includes(temp[0])) {
       numbers.push(temp[0]);
@@ -23,6 +23,7 @@ function getShape(provision) {
       }
     }
   }
+  console.log(numbers);
 }
 
 getShape(instructions);
