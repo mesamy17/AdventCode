@@ -82,3 +82,4 @@ function findLightCoordinates(input, findLightId) {
 }
 
 console.log(findMiddleLight(input));
+console.log(findLightCoordinates(input, 906));
