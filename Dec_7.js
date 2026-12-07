@@ -10,5 +10,8 @@ function findSHOVEL(input) {
     let [name, data] = line.trim().split(" is ");
     instructions[name] = data;
   }
-  function getPosition(name) {}
+  function getPosition(name) {
+    let data = instructions[name];
+    let pos;
+  }
 }
