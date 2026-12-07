@@ -2,7 +2,7 @@ const fs = require("fs");
 
 const input = fs.readFileSync("Dec_7_Input.txt", "utf8");
 
-function getPosition(name) {
+function findSHOVEL(input) {
   let instructions = {};
   let positions = {};
 
@@ -10,4 +10,5 @@ function getPosition(name) {
     let [name, data] = line.trim().split(" is ");
     instructions[name] = data;
   }
+  function getPosition(name) {}
 }
