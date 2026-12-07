@@ -27,5 +27,7 @@ function findSHOVEL(input) {
       let [x2, y2] = getPosition(second);
       pos = [(x1 + x2) / 2, (y1 + y2) / 2];
     }
+    positions[name] = pos;
+    return pos;
   }
 }
