@@ -32,3 +32,5 @@ function findSHOVEL(input) {
   }
   return getPosition("SHOVEL");
 }
+
+console.log(findSHOVEL(input));
