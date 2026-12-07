@@ -7,6 +7,8 @@ function findSHOVEL(input) {
   let positions = {};
 
   for (let line of input.trim().split("\n")) {
+    if (line.trim() == "") continue;
+
     let [name, data] = line.trim().split(" is ");
     instructions[name] = data;
   }
@@ -30,7 +32,7 @@ function findSHOVEL(input) {
     positions[name] = pos;
     return pos;
   }
-  return getPosition("SHOVEL");
+  return getPosition("X");
 }
 
 console.log(findSHOVEL(input));
