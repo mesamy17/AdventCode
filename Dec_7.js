@@ -15,8 +15,17 @@ function findSHOVEL(input) {
     let pos;
 
     if (data.startsWith("at ")) {
+      pos = data.slice(3).split(",").map(Number);
     } else if (data.includes(" from ")) {
+      let [offset, base] = data.split(" from ");
+      let [x, y] = offset.split(",").map(Number);
+      let [a, b] = getPosition(base);
+      pos = [a + x, b + y];
     } else {
+      let [first, second] = data.slice(8).split(" and ");
+      let [x1, y1] = getPosition(first);
+      let [x2, y2] = getPosition(second);
+      pos = [(x1 + x2) / 2, (y1 + y2) / 2];
     }
   }
 }
