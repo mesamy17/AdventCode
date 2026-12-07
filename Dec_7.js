@@ -13,5 +13,10 @@ function findSHOVEL(input) {
   function getPosition(name) {
     let data = instructions[name];
     let pos;
+
+    if (data.startsWith("at ")) {
+    } else if (data.includes(" from ")) {
+    } else {
+    }
   }
 }
