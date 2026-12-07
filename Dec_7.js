@@ -2,4 +2,12 @@ const fs = require("fs");
 
 const input = fs.readFileSync("Dec_7_Input.txt", "utf8");
 
-function getPosition(name) {}
+function getPosition(name) {
+  let instructions = {};
+  let positions = {};
+
+  for (let line of input.trim().split("\n")) {
+    let [name, data] = line.trim().split(" is ");
+    instructions[name] = data;
+  }
+}
