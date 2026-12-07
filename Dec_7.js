@@ -30,4 +30,5 @@ function findSHOVEL(input) {
     positions[name] = pos;
     return pos;
   }
+  return getPosition("SHOVEL");
 }
