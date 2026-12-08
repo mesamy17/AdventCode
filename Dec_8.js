@@ -1,6 +1,6 @@
-let seed = "abcde";
-let pStart = 60;
-let pLength = 8;
+let seed = "bwqmgcjh";
+let pStart = 1334;
+let pLength = 16;
 
 function getPassword(seed, pStart, pLength) {
   let extendedSeed = seed;
