@@ -21,3 +21,5 @@ function getPassword(seed, pStart, pLength) {
 
   return extendedSeed.slice(pStart - 1, pStart + pLength - 1);
 }
+
+console.log(getPassword(seed, pStart, pLength));
