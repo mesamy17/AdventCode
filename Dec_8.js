@@ -2,19 +2,22 @@ let seed = "abcde";
 let pStart = 60;
 let pLength = 8;
 
-function getPassword(seed, pStart, pLength) {}
-let extendedSeed = seed;
-let steps = 0;
+function getPassword(seed, pStart, pLength) {
+  let extendedSeed = seed;
+  let steps = 0;
 
-do {
-  if (steps == 0) {
-    let reverse = extendedSeed.charAt(0);
-    extendedSeed = extendedSeed + reverse;
-  } else {
-    let reverse = extendedSeed.slice(steps, steps + steps + 1);
-    reverse = reverse.split("").reverse().join("");
-    extendedSeed = extendedSeed + reverse;
-  }
+  do {
+    if (steps == 0) {
+      let reverse = extendedSeed.charAt(0);
+      extendedSeed = extendedSeed + reverse;
+    } else {
+      let reverse = extendedSeed.slice(steps, steps + steps + 1);
+      reverse = reverse.split("").reverse().join("");
+      extendedSeed = extendedSeed + reverse;
+    }
 
-  steps++;
-} while (extendedSeed.length < pStart + pLength);
+    steps++;
+  } while (extendedSeed.length < pStart + pLength);
+
+  return extendedSeed.slice(pStart - 1, pStart + pLength - 1);
+}
