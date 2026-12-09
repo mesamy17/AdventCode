@@ -68,7 +68,6 @@ function setEdge(i, d, v) {
   return true;
 }
 
-
 function initialize() {
   for (let i = 0; i < N; i++) {
     let r = Math.floor(i / W);
@@ -92,4 +91,24 @@ function initialize() {
   }
 }
 
-function part1() {}
+function part1() {
+  let changed = true;
+
+  while (changed) {
+    changed = false;
+
+    for (let i = 0; i < N; i++) {
+      if (grid[Math.floor(i / W)][i % W] === "#") continue;
+
+      let yes = edges[i].filter((x) => x === 1).length;
+      let no = edges[i].filter((x) => x === -1).length;
+
+      if (yes === 2 || no === 2) {
+        for (let d = 0; d < 4; d++) {
+          if (edges[i][d] === 0)
+            changed = setEdge(i, d, yes === 2 ? -1 : 1) || changed;
+        }
+      }
+    }
+  }
+}
