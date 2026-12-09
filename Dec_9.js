@@ -42,5 +42,7 @@ while (updated) {
 for (let i = 0; i <= height; i++) {
   for (let j = 0; j <= length; j++) {
     if (grid[i][j] === "#") continue;
+
+    const filtered = candidates[i][j].filter((shape) => {});
   }
 }
