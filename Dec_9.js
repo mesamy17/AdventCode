@@ -38,40 +38,49 @@ let updated = true;
 
 while (updated) {
   updated = false;
-}
-for (let i = 0; i <= height; i++) {
-  for (let j = 0; j <= length; j++) {
-    if (grid[i][j] === "#") continue;
 
-    const filtered = candidates[i][j].filter((shape) => {
-      for (const direction of directions) {
-        const ni = i + direction.row;
-        const nj = j + direction.col;
+  for (let i = 0; i <= height; i++) {
+    for (let j = 0; j <= length; j++) {
+      if (grid[i][j] === "#") continue;
 
-        const connects = shapes[shape].includes(direction.name);
+      const filtered = candidates[i][j].filter((shape) => {
+        for (const direction of directions) {
+          const ni = i + direction.row;
+          const nj = j + direction.col;
 
-        if (
-          ni < 0 ||
-          nj < 0 ||
-          ni > height ||
-          nj > length ||
-          grid[ni][nj] === "#"
-        ) {
-          if (connects) return false;
-        } else {
-          const canMatch = candidates[ni][nj].some((neighborShape) => {
-            const neighborConnects = shapes[neighborShape].includes(
-              direction.opposite,
-            );
-          });
-          if (!canMatch) return false;
+          const connects = shapes[shape].includes(direction.name);
+
+          if (
+            ni < 0 ||
+            nj < 0 ||
+            ni > height ||
+            nj > length ||
+            grid[ni][nj] === "#"
+          ) {
+            if (connects) return false;
+          } else {
+            const canMatch = candidates[ni][nj].some((neighborShape) => {
+              const neighborConnects = shapes[neighborShape].includes(
+                direction.opposite,
+              );
+            });
+            if (!canMatch) return false;
+          }
         }
+        return true;
+      });
+      if (filtered.length !== candidates[i][j].length) {
+        candidates[i][j] = filtered;
+        updated = true;
       }
-      return true;
-    });
-    if (filtered.length !== candidates[i][j].length) {
-      candidates[i][j] = filtered;
-      updated = true;
     }
   }
 }
+const printTimes = {
+  "|": 2,
+  "-": 3,
+  F: 5,
+  7: 7,
+  L: 11,
+  J: 13,
+};
