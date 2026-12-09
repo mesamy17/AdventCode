@@ -69,5 +69,9 @@ for (let i = 0; i <= height; i++) {
       }
       return true;
     });
+    if (filtered.length !== candidates[i][j].length) {
+      candidates[i][j] = filtered;
+      updated = true;
+    }
   }
 }
