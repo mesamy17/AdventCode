@@ -18,3 +18,10 @@ const shapes = {
   L: ["up", "right"],
   J: ["up", "left"],
 };
+
+const directions = [
+  { name: "up", opposite: "down", row: -1, col: 0 },
+  { name: "down", opposite: "up", row: 1, col: 0 },
+  { name: "left", opposite: "right", row: 0, col: -1 },
+  { name: "right", opposite: "left", row: 0, col: 1 },
+];
