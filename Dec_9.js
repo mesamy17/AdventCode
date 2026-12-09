@@ -148,3 +148,35 @@ function findComponents() {
 
   return { component, sizes, degree };
 }
+
+function part2() {
+  part1();
+
+  let changed = true;
+
+  while (changed) {
+    changed = false;
+
+    const { component, sizes, degree } = findComponents();
+
+    for (let i = 0; i < N; i++) {
+      if (grid[Math.floor(i / W)][i % W] === "#") continue;
+
+      for (let d of [1, 3]) {
+        if (edges[i][d] !== 0) continue;
+
+        let j = next(i, d);
+
+        if (j === -1 || component[i] !== component[j]) continue;
+
+        if (degree[i] !== 1 || degree[j] !== 1) continue;
+
+        let value = sizes[component[i]] === traceCount ? 1 : -1;
+
+        changed = setEdge(i, d, value) || changed;
+      }
+    }
+
+    if (changed) part1();
+  }
+}
