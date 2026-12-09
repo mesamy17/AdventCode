@@ -67,3 +67,29 @@ function setEdge(i, d, v) {
 
   return true;
 }
+
+
+function initialize() {
+  for (let i = 0; i < N; i++) {
+    let r = Math.floor(i / W);
+    let c = i % W;
+
+    if (grid[r][c] === "#") continue;
+
+    for (let d = 0; d < 4; d++) {
+      let j = next(i, d);
+
+      if (j === -1 || grid[Math.floor(j / W)][j % W] === "#") setEdge(i, d, -1);
+    }
+  }
+
+  for (let i = 0; i < N; i++) {
+    let tile = grid[Math.floor(i / W)][i % W];
+
+    if (!pipes[tile]) continue;
+
+    for (let d = 0; d < 4; d++) setEdge(i, d, pipes[tile].includes(d) ? 1 : -1);
+  }
+}
+
+function part1() {}
