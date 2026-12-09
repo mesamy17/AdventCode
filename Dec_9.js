@@ -49,6 +49,16 @@ for (let i = 0; i <= height; i++) {
         const nj = j + direction.col;
 
         const connects = shapes[shape].includes(direction.name);
+
+        if (
+          ni < 0 ||
+          nj < 0 ||
+          ni > height ||
+          nj > length ||
+          grid[ni][nj] === "#"
+        ) {
+          if (connects) return false;
+        }
       }
     });
   }
