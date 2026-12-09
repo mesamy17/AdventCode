@@ -84,3 +84,19 @@ const printTimes = {
   L: 11,
   J: 13,
 };
+
+let total = 0;
+
+for (let i = 0; i <= height; i++) {
+  for (let j = 0; j <= length; j++) {
+    if (candidates[i][j].length === 1) {
+      const shape = candidates[i][j][0];
+
+      grid[i][j] = shape;
+
+      const positionFactor = 1 + i + j * 1000;
+
+      total += printTimes[shape] * positionFactor;
+    }
+  }
+}
