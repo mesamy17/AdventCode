@@ -47,6 +47,8 @@ for (let i = 0; i <= height; i++) {
       for (const direction of directions) {
         const ni = i + direction.row;
         const nj = j + direction.col;
+
+        const connects = shapes[shape].includes(direction.name);
       }
     });
   }
