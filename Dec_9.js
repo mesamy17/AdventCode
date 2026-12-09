@@ -35,3 +35,7 @@ const candidates = grid.map((row) =>
 );
 
 let updated = true;
+
+while (updated) {
+  updated = false;
+}
