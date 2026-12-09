@@ -43,6 +43,11 @@ for (let i = 0; i <= height; i++) {
   for (let j = 0; j <= length; j++) {
     if (grid[i][j] === "#") continue;
 
-    const filtered = candidates[i][j].filter((shape) => {});
+    const filtered = candidates[i][j].filter((shape) => {
+      for (const direction of directions) {
+        const ni = i + direction.row;
+        const nj = j + direction.col;
+      }
+    });
   }
 }
