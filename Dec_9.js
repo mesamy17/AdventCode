@@ -112,3 +112,39 @@ function part1() {
     }
   }
 }
+
+function findComponents() {
+  let component = Array(N).fill(-1);
+  let sizes = [];
+  let degree = edges.map((e) => e.filter((x) => x === 1).length);
+
+  for (let i = 0; i < N; i++) {
+    if (grid[Math.floor(i / W)][i % W] === "#" || component[i] !== -1) continue;
+
+    let id = sizes.length;
+    let queue = [i];
+    let size = 0;
+
+    component[i] = id;
+
+    while (queue.length) {
+      let p = queue.pop();
+      size++;
+
+      for (let d = 0; d < 4; d++) {
+        if (edges[p][d] !== 1) continue;
+
+        let j = next(p, d);
+
+        if (j !== -1 && component[j] === -1) {
+          component[j] = id;
+          queue.push(j);
+        }
+      }
+    }
+
+    sizes[id] = size;
+  }
+
+  return { component, sizes, degree };
+}
