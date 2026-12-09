@@ -28,8 +28,8 @@ const directions = [
 
 const candidates = grid.map((row) =>
   row.map((tile) => {
-    if (tile == "#") return [];
-    if (tile == ".") return Object.keys(shapes);
+    if (tile === "#") return [];
+    if (tile === ".") return Object.keys(shapes);
     return [tile];
   }),
 );
@@ -63,6 +63,7 @@ while (updated) {
               const neighborConnects = shapes[neighborShape].includes(
                 direction.opposite,
               );
+              return connects == neighborConnects;
             });
             if (!canMatch) return false;
           }
