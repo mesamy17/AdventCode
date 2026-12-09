@@ -40,5 +40,7 @@ while (updated) {
   updated = false;
 }
 for (let i = 0; i <= height; i++) {
-  for (let j = 0; j <= length; j++) {}
+  for (let j = 0; j <= length; j++) {
+    if (grid[i][j] === "#") continue;
+  }
 }
