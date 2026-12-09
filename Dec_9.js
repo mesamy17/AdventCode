@@ -180,3 +180,36 @@ function part2() {
     if (changed) part1();
   }
 }
+
+
+initialize();
+part2();
+
+let total = 0;
+let unknown = 0;
+
+for (let i = 0; i < N; i++) {
+  let r = Math.floor(i / W);
+  let c = i % W;
+
+  if (grid[r][c] === "#") continue;
+
+  let connected = [];
+
+  for (let d = 0; d < 4; d++) {
+    if (edges[i][d] === 1) connected.push(d);
+  }
+
+  let shape = Object.keys(pipes).find(
+    (t) =>
+      pipes[t].length === connected.length &&
+      pipes[t].every((d) => connected.includes(d)),
+  );
+
+  if (shape) {
+    grid[r][c] = shape;
+    total += costs[shape] * (1 + r + c * 1000);
+  } else {
+    unknown++;
+  }
+}
