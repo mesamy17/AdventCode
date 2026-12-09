@@ -39,3 +39,6 @@ let updated = true;
 while (updated) {
   updated = false;
 }
+for (let i = 0; i <= height; i++) {
+  for (let j = 0; j <= length; j++) {}
+}
