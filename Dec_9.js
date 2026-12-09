@@ -58,6 +58,12 @@ for (let i = 0; i <= height; i++) {
           grid[ni][nj] === "#"
         ) {
           if (connects) return false;
+        } else {
+          const canMatch = candidates[ni][nj].some((neighborShape) => {
+            const neighborConnects = shapes[neighborShape].includes(
+              direction.opposite,
+            );
+          });
         }
       }
     });
