@@ -67,6 +67,7 @@ for (let i = 0; i <= height; i++) {
           if (!canMatch) return false;
         }
       }
+      return true;
     });
   }
 }
