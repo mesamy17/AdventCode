@@ -33,3 +33,5 @@ const candidates = grid.map((row) =>
     return [tile];
   }),
 );
+
+let updated = true;
