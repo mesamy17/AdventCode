@@ -48,3 +48,22 @@ function next(i, d) {
 
   return r * W + c;
 }
+
+function setEdge(i, d, v) {
+  let j = next(i, d);
+  let back = opposite[d];
+
+  if (edges[i][d] !== 0) {
+    if (edges[i][d] !== v) throw Error("Conflict");
+    return false;
+  }
+
+  if (j !== -1 && edges[j][back] !== 0 && edges[j][back] !== v)
+    throw Error("Conflict");
+
+  edges[i][d] = v;
+
+  if (j !== -1) edges[j][back] = v;
+
+  return true;
+}
