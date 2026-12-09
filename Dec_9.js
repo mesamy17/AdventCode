@@ -64,6 +64,7 @@ for (let i = 0; i <= height; i++) {
               direction.opposite,
             );
           });
+          if (!canMatch) return false;
         }
       }
     });
