@@ -25,3 +25,11 @@ const directions = [
   { name: "left", opposite: "right", row: 0, col: -1 },
   { name: "right", opposite: "left", row: 0, col: 1 },
 ];
+
+const candidates = grid.map((row) =>
+  row.map((tile) => {
+    if (tile == "#") return [];
+    if (tile == ".") return Object.keys(shapes);
+    return [tile];
+  }),
+);
