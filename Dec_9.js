@@ -181,7 +181,6 @@ function part2() {
   }
 }
 
-
 initialize();
 part2();
 
@@ -213,3 +212,4 @@ for (let i = 0; i < N; i++) {
     unknown++;
   }
 }
+console.log(total);
