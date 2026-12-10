@@ -20,6 +20,9 @@ function solve(input) {
     for (let r = 0; r < grid.length; r++) {
       for (let c = 0; c < grid[r].length; c++) {
         if (grid[r][c] !== "@") continue;
+
+        let queue = [[r, c, 0]];
+        let visited = new Set([`${r},${c}`]);
       }
     }
   }
