@@ -31,6 +31,12 @@ function solve(input) {
             total += steps;
             break;
           }
+
+          for (let [dx, dy] of dirs) {
+            let nx = x + dx,
+              ny = y + dy;
+            let key = `${nx},${ny}`;
+          }
         }
       }
     }
