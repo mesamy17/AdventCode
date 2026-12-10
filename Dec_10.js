@@ -36,6 +36,16 @@ function solve(input) {
             let nx = x + dx,
               ny = y + dy;
             let key = `${nx},${ny}`;
+
+            if (
+              nx < 0 ||
+              nx >= grid.length ||
+              ny < 0 ||
+              ny >= grid[nx].length ||
+              grid[nx][ny] === "#" ||
+              visited.has(key)
+            )
+              continue;
           }
         }
       }
