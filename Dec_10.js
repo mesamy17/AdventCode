@@ -10,6 +10,8 @@ function solve(input) {
   ];
   let regions = input.trim().split(/\r?\n\s*\r?\n/);
 
+  let answer = 1n;
+
   for (let region of regions) {
     let grid = region
       .trim()
@@ -47,7 +49,7 @@ function solve(input) {
             ) {
               continue;
             }
-            
+
             visited.add(key);
             queue.push([nx, ny, steps + 1]);
           }
