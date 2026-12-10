@@ -59,3 +59,5 @@ function solve(input) {
     answer *= BigInt(total);
   }
 }
+
+console.log(solve(input).toString());
