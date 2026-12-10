@@ -16,5 +16,9 @@ function solve(input) {
       .split(/\r?\n/)
       .map((row) => [...row]);
     let total = 0;
+
+    for (let r = 0; r < grid.length; r++) {
+      for (let c = 0; c < grid[r].length; c++) {}
+    }
   }
 }
