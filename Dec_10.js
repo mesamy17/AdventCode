@@ -58,6 +58,7 @@ function solve(input) {
     }
     answer *= BigInt(total);
   }
+  return answer;
 }
 
 console.log(solve(input).toString());
