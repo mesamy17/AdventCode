@@ -8,4 +8,5 @@ function solve(input) {
     [0, 1],
     [0, -1],
   ];
+  let regions = input.trim().split(/\r?\n\s*\r?\n/);
 }
