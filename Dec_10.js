@@ -23,6 +23,8 @@ function solve(input) {
 
         let queue = [[r, c, 0]];
         let visited = new Set([`${r},${c}`]);
+
+        for (let i = 0; i < queue.length; i++) {}
       }
     }
   }
