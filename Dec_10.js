@@ -56,5 +56,6 @@ function solve(input) {
         }
       }
     }
+    answer *= BigInt(total);
   }
 }
