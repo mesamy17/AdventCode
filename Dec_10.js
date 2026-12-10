@@ -26,6 +26,11 @@ function solve(input) {
 
         for (let i = 0; i < queue.length; i++) {
           let [x, y, steps] = queue[i];
+
+          if (grid[x][y] === "S") {
+            total += steps;
+            break;
+          }
         }
       }
     }
