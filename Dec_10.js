@@ -24,7 +24,9 @@ function solve(input) {
         let queue = [[r, c, 0]];
         let visited = new Set([`${r},${c}`]);
 
-        for (let i = 0; i < queue.length; i++) {}
+        for (let i = 0; i < queue.length; i++) {
+          let [x, y, steps] = queue[i];
+        }
       }
     }
   }
