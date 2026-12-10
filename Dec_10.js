@@ -11,5 +11,10 @@ function solve(input) {
   let regions = input.trim().split(/\r?\n\s*\r?\n/);
 
   for (let region of regions) {
+    let grid = region
+      .trim()
+      .split(/\r?\n/)
+      .map((row) => [...row]);
+    let total = 0;
   }
 }
