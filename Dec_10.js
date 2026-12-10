@@ -44,8 +44,12 @@ function solve(input) {
               ny >= grid[nx].length ||
               grid[nx][ny] === "#" ||
               visited.has(key)
-            )
+            ) {
               continue;
+            }
+            
+            visited.add(key);
+            queue.push([nx, ny, steps + 1]);
           }
         }
       }
