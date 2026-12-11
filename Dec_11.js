@@ -138,6 +138,21 @@ function getPart2(input, target) {
         if (a <= hi) next.push([a, hi]);
       }
     }
+    next.sort(function (a, b) {
+      return a[0] - b[0];
+    });
+
+    ranges = [];
+
+    for (let j = 0; j < next.length; j++) {
+      let last = ranges[ranges.length - 1];
+
+      if (last && next[j][0] <= last[1] + 1) {
+        if (next[j][1] > last[1]) last[1] = next[j][1];
+      } else {
+        ranges.push(next[j]);
+      }
+    }
   }
   return ranges.length;
 }
