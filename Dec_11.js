@@ -125,6 +125,18 @@ function getPart2(input, target) {
       if (lo <= hi) {
         next.push([lo, hi]);
       }
+
+      if (sign == "<") {
+        lo = a;
+        if (lo < limit) lo = limit;
+        if (lo <= b) next.push([lo, b]);
+      }
+
+      if (sign == ">") {
+        hi = b;
+        if (hi > limit) hi = limit;
+        if (a <= hi) next.push([a, hi]);
+      }
     }
   }
   return ranges.length;
