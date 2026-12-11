@@ -50,6 +50,26 @@ function getLocationId(input, acc) {
           }
         }
       }
+    } else {
+      let check = lines[i].split(" ");
+
+      if (check[2] == "acc") {
+        num = Number(check[4]);
+
+        if (check[3] == "+") {
+          acc = acc + num;
+        } else if (check[3] == "-") {
+          acc = acc - num;
+        }
+      } else if (check[4] == "acc") {
+        num = Number(check[2]);
+
+        if (check[3] == "+") {
+          acc = num + acc;
+        } else if (check[3] == "-") {
+          acc = num - acc;
+        }
+      }
     }
   }
 }
