@@ -100,6 +100,32 @@ function getPart2(input, target) {
       sign = condition[1];
       limit = Number(condition[2]);
     }
+    let next = [];
+
+    for (let j = 0; j < ranges.length; j++) {
+      let a = ranges[j][0];
+      let b = ranges[j][1];
+      let lo, hi;
+
+      if (left) {
+        lo = a - num;
+        hi = b - num;
+      } else {
+        lo = num - b;
+        hi = num - a;
+      }
+
+      if (sign == "<" && hi >= limit) {
+        hi = limit - 1;
+      }
+      if (sign == ">" && lo <= limit) {
+        lo = limit + 1;
+      }
+
+      if (lo <= hi) {
+        next.push([lo, hi]);
+      }
+    }
   }
   return ranges.length;
 }
