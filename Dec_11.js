@@ -75,4 +75,33 @@ function getLocationId(input, acc) {
   return acc;
 }
 
+function getPart2(input, target) {
+  let lines = input.trim().split(/\r?\n/);
+  let ranges = [[target, target]];
+
+  for (let i = lines.length - 1; i >= 0; i--) {
+    let parts = lines[i].split(" if ");
+    let check = parts[0].split(" ");
+
+    let left = check[2] == "acc";
+    let num;
+
+    if (left) {
+      num = Number(check[4]);
+    } else {
+      num = Number(check[2]);
+    }
+
+    let sign = "";
+    let limit = 0;
+
+    if (parts.length > 1) {
+      let condition = parts[1].split(" ");
+      sign = condition[1];
+      limit = Number(condition[2]);
+    }
+  }
+  return ranges.length;
+}
+
 console.log(getLocationId(input, 2026));
