@@ -154,6 +154,12 @@ function getPart2(input, target) {
       }
     }
   }
+
+  let total = 0;
+
+  for (let i = 0; i < ranges.length; i++) {
+    total = total + ranges[i][1] - ranges[i][0] + 1;
+  }
   return ranges.length;
 }
 
