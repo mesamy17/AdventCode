@@ -72,4 +72,5 @@ function getLocationId(input, acc) {
       }
     }
   }
+  return acc;
 }
