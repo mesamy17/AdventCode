@@ -100,6 +100,7 @@ function getPart2(input, target) {
       sign = condition[1];
       limit = Number(condition[2]);
     }
+
     let next = [];
 
     for (let j = 0; j < ranges.length; j++) {
@@ -138,6 +139,7 @@ function getPart2(input, target) {
         if (a <= hi) next.push([a, hi]);
       }
     }
+
     next.sort(function (a, b) {
       return a[0] - b[0];
     });
@@ -160,7 +162,8 @@ function getPart2(input, target) {
   for (let i = 0; i < ranges.length; i++) {
     total = total + ranges[i][1] - ranges[i][0] + 1;
   }
-  return ranges.length;
+
+  return total;
 }
 
-console.log(getLocationId(input, 2026));
+console.log(getPart2(input, 2026));
