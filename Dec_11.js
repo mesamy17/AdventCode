@@ -74,3 +74,5 @@ function getLocationId(input, acc) {
   }
   return acc;
 }
+
+console.log(getLocationId(input, 2026));
