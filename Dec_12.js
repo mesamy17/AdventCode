@@ -90,4 +90,7 @@ function getBase(a) {
   return mat;
 }
 
-function getMat(a, old) {}
+function getMat(a, old) {
+  let n = 100;
+  let g = [];
+}
