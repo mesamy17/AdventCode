@@ -87,4 +87,5 @@ function getBase(a) {
       mat[s][t] = v;
     }
   }
+  return mat;
 }
