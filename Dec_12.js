@@ -41,4 +41,6 @@ let pc = [2, 4, 2, 0];
 let dr = [-1, 0, 1, 0];
 let dc = [0, 1, 0, -1];
 
-function getBase(a) {}
+function getBase(a) {
+  let mat = [];
+}
