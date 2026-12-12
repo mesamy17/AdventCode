@@ -150,4 +150,10 @@ function getMat(a, old) {
       }
     }
   }
+
+  let nodes = [];
+
+  for (let s = 0; s < 4; s++) {
+    nodes[s] = (pr[s] * 5 + pc[s]) * 4 + s;
+  }
 }
