@@ -61,6 +61,9 @@ function getBase(a) {
     while (h < q.length) {
       let p = q[h];
       h++;
+
+      let r = Math.floor(p / 5);
+      let c = p % 5;
     }
   }
 }
