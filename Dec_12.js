@@ -68,6 +68,13 @@ function getBase(a) {
       for (let z = 0; z < 4; z++) {
         let nr = r + dr[z];
         let nc = c + dc[z];
+
+        if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5) {
+          if (a[nr][nc] == "." && d[nr][nc] == -1) {
+            d[nr][nc] = d[r][c] + 1;
+            q.push(nr * 5 + nc);
+          }
+        }
       }
     }
   }
