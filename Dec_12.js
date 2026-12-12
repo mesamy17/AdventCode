@@ -168,3 +168,9 @@ function getMat(a, old) {
   }
   return mat;
 }
+
+let old = {};
+
+for (let ty in man) {
+  old[ty] = getBase(man[ty]);
+}
