@@ -9,4 +9,7 @@ while (i < lines.length) {
     i++;
     continue;
   }
+
+  let name = lines[i].split('"')[1];
+  i++;
 }
