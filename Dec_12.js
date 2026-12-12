@@ -174,3 +174,13 @@ let old = {};
 for (let ty in man) {
   old[ty] = getBase(man[ty]);
 }
+
+for (let step = 0; step < 9; step++) {
+  let next = {};
+
+  for (let ty in rec) {
+    next[ty] = getMat(rec[ty], old);
+  }
+
+  old = next;
+}
