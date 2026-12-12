@@ -12,4 +12,9 @@ while (i < lines.length) {
 
   let name = lines[i].split('"')[1];
   i++;
+
+  while (i < lines.length && lines[i].trim() == "") {
+    i++;
+  }
+  
 }
