@@ -104,4 +104,10 @@ function getMat(a, old) {
     row[x] = 0;
     g.push(row);
   }
+
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 5; c++) {
+      let ty = a[r][c];
+    }
+  }
 }
