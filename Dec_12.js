@@ -34,3 +34,9 @@ while (i < lines.length) {
     i++;
   }
 }
+
+let pr = [0, 2, 4, 2];
+let pc = [2, 4, 2, 0];
+
+let dr = [-1, 0, 1, 0];
+let dc = [0, 1, 0, -1];
