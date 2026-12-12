@@ -117,6 +117,14 @@ function getMat(a, old) {
           g[x][y] = old[ty][s][t];
         }
       }
+
+      if (c < 4) {
+        let x = (r * 5 + c) * 4 + 1;
+        let y = (r * 5 + c + 1) * 4 + 3;
+
+        g[x][y] = 1;
+        g[y][x] = 1;
+      }
     }
   }
 }
