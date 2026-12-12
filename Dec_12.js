@@ -64,6 +64,11 @@ function getBase(a) {
 
       let r = Math.floor(p / 5);
       let c = p % 5;
+
+      for (let z = 0; z < 4; z++) {
+        let nr = r + dr[z];
+        let nc = c + dc[z];
+      }
     }
   }
 }
