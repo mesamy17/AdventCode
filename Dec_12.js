@@ -184,3 +184,5 @@ for (let step = 0; step < 9; step++) {
 
   old = next;
 }
+
+console.log(old["T"][3][1]);
