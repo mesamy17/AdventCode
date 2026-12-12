@@ -156,4 +156,14 @@ function getMat(a, old) {
   for (let s = 0; s < 4; s++) {
     nodes[s] = (pr[s] * 5 + pc[s]) * 4 + s;
   }
+
+  let mat = [];
+
+  for (let s = 0; s < 4; s++) {
+    mat[s] = [];
+
+    for (let t = 0; t < 4; t++) {
+      mat[s][t] = g[nodes[s]][nodes[t]];
+    }
+  }
 }
