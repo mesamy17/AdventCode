@@ -57,5 +57,7 @@ function getBase(a) {
 
     d[sr][sc] = 0;
     q.push(sr * 5 + sc);
+
+    while (h < q.length) {}
   }
 }
