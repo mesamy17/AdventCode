@@ -49,6 +49,9 @@ function getBase(a) {
       d.push([-1, -1, -1, -1, -1]);
     }
 
+    let q = [];
+    let h = 0;
+
     let sr = pr[s];
     let sc = pc[s];
 
