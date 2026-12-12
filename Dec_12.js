@@ -1,13 +1,16 @@
 const fs = require("fs");
 
-let lines = fs.readFileSync("Dec_12_Input.txt", "utf8").split(/\r?\n/);
+const lines = fs.readFileSync("Dec_12_Input.txt", "utf8").split(/\r?\n/);
 
-let i = 0;
 let rec = {};
 let man = {};
+let i = 0;
+
+let n = 19;
+let mid = Math.floor(n / 2);
 
 while (i < lines.length) {
-  if (lines[i].trim() == "") {
+  if (!lines[i].trim().startsWith('Room "')) {
     i++;
     continue;
   }
@@ -15,157 +18,167 @@ while (i < lines.length) {
   let name = lines[i].split('"')[1];
   i++;
 
-  while (i < lines.length && lines[i].trim() == "") {
-    i++;
-  }
+  while (i < lines.length && lines[i].trim() == "") i++;
 
   rec[name] = [];
 
-  for (let j = 0; j < 5; j++) {
-    rec[name].push(lines[i].trim());
+  for (let j = 0; j < n; j++) {
+    rec[name].push([...lines[i].trim()]);
     i++;
   }
 
   while (i < lines.length && lines[i].trim() == "") i++;
 
   man[name] = [];
-  for (let j = 0; j < 5; j++) {
-    man[name].push(lines[i].trim());
+
+  for (let j = 0; j < n; j++) {
+    man[name].push([...lines[i].trim()]);
     i++;
   }
 }
 
-let pr = [0, 2, 4, 2];
-let pc = [2, 4, 2, 0];
+let pr = [0, mid, n - 1, mid];
+let pc = [mid, n - 1, mid, 0];
 
 let dr = [-1, 0, 1, 0];
 let dc = [0, 1, 0, -1];
 
 function getBase(a) {
   let mat = [];
-  for (let s = 0; s < 4; s++) {
-    let d = [];
-    for (let r = 0; r < 5; r++) {
-      d.push([-1, -1, -1, -1, -1]);
-    }
 
+  for (let s = 0; s < 4; s++) {
+    let dist = Array(n * n).fill(-1);
     let q = [];
     let h = 0;
 
-    let sr = pr[s];
-    let sc = pc[s];
+    let start = pr[s] * n + pc[s];
 
-    d[sr][sc] = 0;
-    q.push(sr * 5 + sc);
+    dist[start] = 0;
+    q.push(start);
 
     while (h < q.length) {
-      let p = q[h];
-      h++;
-
-      let r = Math.floor(p / 5);
-      let c = p % 5;
+      let v = q[h++];
+      let r = Math.floor(v / n);
+      let c = v % n;
 
       for (let z = 0; z < 4; z++) {
         let nr = r + dr[z];
         let nc = c + dc[z];
 
-        if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5) {
-          if (a[nr][nc] == "." && d[nr][nc] == -1) {
-            d[nr][nc] = d[r][c] + 1;
-            q.push(nr * 5 + nc);
+        if (nr >= 0 && nr < n && nc >= 0 && nc < n) {
+          let nv = nr * n + nc;
+
+          if (a[nr][nc] == "." && dist[nv] == -1) {
+            dist[nv] = dist[v] + 1;
+            q.push(nv);
           }
         }
       }
     }
+
     mat[s] = [];
 
     for (let t = 0; t < 4; t++) {
-      let v = d[pr[t]][pc[t]];
-
-      if (v == -1) v = Infinity;
-
-      mat[s][t] = v;
+      let v = dist[pr[t] * n + pc[t]];
+      mat[s][t] = v == -1 ? Infinity : v;
     }
   }
+
   return mat;
 }
 
 function getMat(a, old) {
-  let n = 100;
-  let g = [];
-
-  for (let x = 0; x < n; x++) {
-    let row = [];
-
-    for (let y = 0; y < n; y++) {
-      row.push(Infinity);
-    }
-
-    row[x] = 0;
-    g.push(row);
-  }
-
-  for (let r = 0; r < 5; r++) {
-    for (let c = 0; c < 5; c++) {
-      let ty = a[r][c];
-
-      for (let s = 0; s < 4; s++) {
-        for (let t = 0; t < 4; t++) {
-          let x = (r * 5 + c) * 4 + s;
-          let y = (r * 5 + c) * 4 + t;
-
-          g[x][y] = old[ty][s][t];
-        }
-      }
-
-      if (c < 4) {
-        let x = (r * 5 + c) * 4 + 1;
-        let y = (r * 5 + c + 1) * 4 + 3;
-
-        g[x][y] = 1;
-        g[y][x] = 1;
-      }
-      if (r < 4) {
-        let x = (r * 5 + c) * 4 + 2;
-        let y = ((r + 1) * 5 + c) * 4;
-
-        g[x][y] = 1;
-        g[y][x] = 1;
-      }
-    }
-  }
-
-  for (let k = 0; k < n; k++) {
-    for (let x = 0; x < n; x++) {
-      if (g[x][k] != Infinity) {
-        for (let y = 0; y < n; y++) {
-          if (g[k][y] != Infinity) {
-            let v = g[x][k] + g[k][y];
-
-            if (v < g[x][y]) {
-              g[x][y] = v;
-            }
-          }
-        }
-      }
-    }
-  }
+  let size = n * n * 4;
 
   let nodes = [];
 
   for (let s = 0; s < 4; s++) {
-    nodes[s] = (pr[s] * 5 + pc[s]) * 4 + s;
+    nodes[s] = (pr[s] * n + pc[s]) * 4 + s;
   }
 
   let mat = [];
 
   for (let s = 0; s < 4; s++) {
+    let dist = Array(size).fill(Infinity);
+
+    let hd = [];
+    let hv = [];
+
+    dist[nodes[s]] = 0;
+    add(hd, hv, 0, nodes[s]);
+
+    let found = 0;
+    let done = [false, false, false, false];
+
+    while (hd.length > 0) {
+      let item = remove(hd, hv);
+
+      let d = item[0];
+      let v = item[1];
+
+      if (d != dist[v]) continue;
+
+      for (let t = 0; t < 4; t++) {
+        if (v == nodes[t] && !done[t]) {
+          done[t] = true;
+          found++;
+        }
+      }
+
+      if (found == 4) break;
+
+      let room = Math.floor(v / 4);
+      let side = v % 4;
+
+      let r = Math.floor(room / n);
+      let c = room % n;
+
+      let ty = a[r][c];
+
+      for (let t = 0; t < 4; t++) {
+        if (t != side) {
+          let w = old[ty][side][t];
+          let nv = room * 4 + t;
+          let nd = d + w;
+
+          if (nd < dist[nv]) {
+            dist[nv] = nd;
+            add(hd, hv, nd, nv);
+          }
+        }
+      }
+
+      let nv = -1;
+
+      if (side == 0 && r > 0) {
+        nv = ((r - 1) * n + c) * 4 + 2;
+      }
+
+      if (side == 1 && c < n - 1) {
+        nv = (r * n + c + 1) * 4 + 3;
+      }
+
+      if (side == 2 && r < n - 1) {
+        nv = ((r + 1) * n + c) * 4;
+      }
+
+      if (side == 3 && c > 0) {
+        nv = (r * n + c - 1) * 4 + 1;
+      }
+
+      if (nv != -1 && d + 1 < dist[nv]) {
+        dist[nv] = d + 1;
+        add(hd, hv, d + 1, nv);
+      }
+    }
+
     mat[s] = [];
 
     for (let t = 0; t < 4; t++) {
-      mat[s][t] = g[nodes[s]][nodes[t]];
+      mat[s][t] = dist[nodes[t]];
     }
   }
+
   return mat;
 }
 
