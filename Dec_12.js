@@ -93,4 +93,15 @@ function getBase(a) {
 function getMat(a, old) {
   let n = 100;
   let g = [];
+
+  for (let x = 0; x < n; x++) {
+    let row = [];
+
+    for (let y = 0; y < n; y++) {
+      row.push(Infinity);
+    }
+
+    row[x] = 0;
+    g.push(row);
+  }
 }
