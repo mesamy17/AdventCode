@@ -77,5 +77,14 @@ function getBase(a) {
         }
       }
     }
+    mat[s] = [];
+
+    for (let t = 0; t < 4; t++) {
+      let v = d[pr[t]][pc[t]];
+
+      if (v == -1) v = Infinity;
+
+      mat[s][t] = v;
+    }
   }
 }
