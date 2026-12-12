@@ -166,4 +166,5 @@ function getMat(a, old) {
       mat[s][t] = g[nodes[s]][nodes[t]];
     }
   }
+  return mat;
 }
