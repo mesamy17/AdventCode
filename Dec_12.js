@@ -134,4 +134,20 @@ function getMat(a, old) {
       }
     }
   }
+
+  for (let k = 0; k < n; k++) {
+    for (let x = 0; x < n; x++) {
+      if (g[x][k] != Infinity) {
+        for (let y = 0; y < n; y++) {
+          if (g[k][y] != Infinity) {
+            let v = g[x][k] + g[k][y];
+
+            if (v < g[x][y]) {
+              g[x][y] = v;
+            }
+          }
+        }
+      }
+    }
+  }
 }
