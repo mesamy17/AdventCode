@@ -87,6 +87,59 @@ function getBase(a) {
   return mat;
 }
 
+function add(hd, hv, d, v) {
+  let i = hd.length;
+
+  hd.push(d);
+  hv.push(v);
+
+  while (i > 0) {
+    let p = Math.floor((i - 1) / 2);
+
+    if (hd[p] <= d) break;
+
+    hd[i] = hd[p];
+    hv[i] = hv[p];
+
+    i = p;
+  }
+
+  hd[i] = d;
+  hv[i] = v;
+}
+
+function remove(hd, hv) {
+  let d = hd[0];
+  let v = hv[0];
+
+  let ld = hd.pop();
+  let lv = hv.pop();
+
+  if (hd.length > 0) {
+    let i = 0;
+
+    while (true) {
+      let c = i * 2 + 1;
+
+      if (c >= hd.length) break;
+
+      if (c + 1 < hd.length && hd[c + 1] < hd[c]) c++;
+
+      if (hd[c] >= ld) break;
+
+      hd[i] = hd[c];
+      hv[i] = hv[c];
+
+      i = c;
+    }
+
+    hd[i] = ld;
+    hv[i] = lv;
+  }
+
+  return [d, v];
+}
+
 function getMat(a, old) {
   let size = n * n * 4;
 
