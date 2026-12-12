@@ -108,6 +108,15 @@ function getMat(a, old) {
   for (let r = 0; r < 5; r++) {
     for (let c = 0; c < 5; c++) {
       let ty = a[r][c];
+
+      for (let s = 0; s < 4; s++) {
+        for (let t = 0; t < 4; t++) {
+          let x = (r * 5 + c) * 4 + s;
+          let y = (r * 5 + c) * 4 + t;
+
+          g[x][y] = old[ty][s][t];
+        }
+      }
     }
   }
 }
