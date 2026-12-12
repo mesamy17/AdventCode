@@ -43,4 +43,5 @@ let dc = [0, 1, 0, -1];
 
 function getBase(a) {
   let mat = [];
+  for (let s = 0; s < 4; s++) {}
 }
